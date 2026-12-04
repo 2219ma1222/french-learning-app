@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parlons français</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--main:#4D51BD;--acc:#FF93A3;--ink:#24252A;--mute:#989CAE;--bg:#EEEFF4;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.4 Inter,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.hm{background:var(--main)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 12px}
+.hd{display:flex;align-items:center;gap:8px;height:36px}
+.hd h1{flex:1;margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.bk{font-size:30px;line-height:1;width:28px;margin-left:-8px}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:4px;width:68px;height:22px;padding:0 4px;border-radius:11px;background:#8184D0;color:#fff;font-size:10px;font-weight:500}
+.pill i{width:14px;height:14px;border-radius:50%;background:#fff;flex:none}
+.pill.slow{flex-direction:row-reverse}
+.tabs{display:flex;gap:24px;overflow-x:auto;margin:18px -24px 0;padding:0 24px;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font-size:14px;font-weight:700;color:var(--mute);padding-bottom:6px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -24px 0;padding:0 24px;scrollbar-width:none}
+.chips button{flex:none;height:32px;padding:0 14px;border:1px solid var(--mute);border-radius:16px;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.chips button.on{background:var(--main);border-color:var(--main);color:#fff}
+.ls{padding:8px 24px 0;display:flex;flex-direction:column;gap:20px}
+.cd{background:#fff;border-radius:8px;padding:16px 20px;display:flex;gap:11px;align-items:flex-start;width:100%}
+.cd[data-a]{cursor:pointer}
+.pl{flex:none;width:44px;height:44px;margin:-10px;display:grid;place-items:center;border-radius:50%}
+.pl svg{display:block}
+.pl.on circle,.pl:active circle{fill:var(--main);fill-opacity:.5}
+.tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.fr{font-family:Lora,Georgia,"Times New Roman",serif;font-size:16px;font-weight:500;line-height:24px}
+.ka{font-size:12px;line-height:18px;color:var(--mute);margin-top:1px}
+.ja{font-size:12px;line-height:18px;color:var(--ink)}
+.gn{font-family:Inter,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:12px;color:var(--mute);margin-left:12px;white-space:nowrap}
+.mt{font-size:10px;line-height:14px;color:var(--mute);margin-bottom:2px}.mt b{color:var(--main);font-weight:600}
+.dv{height:1px;background:var(--bg);margin:0}
+.vb{display:block;padding:16px 20px 8px}
+.vh{display:block}
+.ex{margin:12px 0 14px 35px}
+.vv{padding:16px 16px 10px}
+.vv .gr{padding:0 2px 10px}
+.vv .ka{margin-top:3px}.vv .ja{margin-top:2px}
+.vv .dv{margin-bottom:5px}
+.vv .rw{padding-right:2px}.lb{display:block;font-size:10px;color:var(--mute);margin-bottom:2px}
+.rw{display:flex;align-items:center;height:38px}
+.rw .sb{width:78px;font-size:12px;color:var(--mute);flex:none}
+.rw .fr{flex:none;min-width:68px}
+.rw .kk{flex:1;min-width:0;margin-left:8px;font-size:12px;line-height:1.3;color:var(--mute)}
+.gp{display:block;padding:0}
+.gs{padding:16px 20px}
+.gs+.gs{border-top:1px solid var(--bg)}
+.gr{display:flex;gap:11px;align-items:flex-start}
+.tg{display:inline-block;font-size:10px;font-weight:600;line-height:14px;padding:1px 6px;border-radius:4px;color:#fff;margin-bottom:6px}
+.tg.q{background:var(--main)}.tg.a{background:var(--acc)}
+.nt{margin:8px 0 0 35px;font-size:12px;line-height:1.6;color:var(--mute)}.nt b{margin-right:6px;font-weight:600}
+.sh{font-size:14px;font-weight:700;margin:8px 0 -8px}
+.gd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gd button{background:#fff;border-radius:8px;padding:12px 4px;text-align:center}
+.gd .n{display:block;font-size:20px;font-weight:700;line-height:28px}
+.gd .fr{display:block}
+.gd .ka{margin:0}
+.note{font-size:12px;line-height:1.7;color:var(--mute)}
+.lvc{align-items:center;text-align:left}
+.lt{font-size:14px;font-weight:700;line-height:20px}
+.cv{color:var(--mute);font-size:22px;line-height:1}
+.rt{font-size:12px;color:var(--mute);margin-right:6px}
+.qz{flex-direction:column;align-items:center;gap:14px;padding:28px 20px}
+.ch{display:block;width:100%;background:#fff;border:1.5px solid transparent;border-radius:8px;padding:14px 16px;font-size:14px}
+.ch.ok{border-color:var(--main)}.ch.ng{border-color:var(--acc)}
+.rs{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:4px;padding:2px 10px}
+.rs.ok{background:var(--main)}.rs.ng{background:var(--acc)}
+.bt{display:block;width:100%;height:44px;border-radius:8px;background:var(--main);color:#fff;font-weight:600;text-align:center}
+.bt.s{background:#fff;color:var(--main);border:1px solid var(--main)}
+.emp{text-align:center;color:var(--mute);font-size:12px;padding:48px 0}.emp b{display:block;color:var(--ink);font-size:14px;margin:10px 0 4px}
+.home{padding:0 24px;position:relative}
+.sbtn{position:absolute;top:calc(max(env(safe-area-inset-top,0px),44px) + 16px);right:24px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--main);display:grid;place-items:center}
+.home.s .sbtn,.home:not(.s) .sbw{display:none}
+.hero{padding-top:39.7vh}
+.hero h1{margin:0;font-family:Lora,Georgia,serif;font-weight:500;font-size:48px;line-height:55px;color:#fff}
+.hero p{margin:12px 0 0;font-family:Lora,Georgia,serif;font-size:12px;line-height:17px;color:#fff}
+.sbw{margin-top:96px}
+.sb{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;background:#fff;border-radius:8px;color:var(--mute)}
+.sb svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sb input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 16px Inter,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink)}
+.sb input::placeholder{color:var(--mute)}
+.sb .x{font-size:20px;line-height:1;padding:4px}
+.home.s .hero{display:none}
+.home.s .sbw{margin-top:0;position:sticky;top:0;z-index:5;background:var(--bg);margin-left:-24px;margin-right:-24px;padding:calc(env(safe-area-inset-top,0px) + 14px) 24px 12px}
+#res{display:flex;flex-direction:column;gap:20px;padding-top:8px}
+.fl{animation:fl 2.2s}
+@keyframes fl{0%,65%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.qh .bk{position:relative;display:grid;place-items:center;width:24px;height:24px;margin:0 8px 0 0;font-size:0}
+.qh .bk::before{content:"";width:10px;height:10px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin-left:4px}
+.qh .bk::after{content:"";position:absolute;inset:-10px}
+.qs{gap:16px}
+.qs .qn{margin-top:42px;text-align:center;font-size:12px;line-height:18px;color:var(--mute)}
+.qa0{display:flex;flex-direction:column;align-items:center;margin-bottom:37px}
+.qp{width:60px;height:60px;margin:0;padding:0}
+.qq{margin-top:14px;font-size:14px;font-weight:500;line-height:20px;text-align:center}
+.qs .ch{display:flex;align-items:center;min-height:52px;padding:12px 16px;border-radius:12px;line-height:1.4}
+@keyframes fadeUp{from{opacity:0;transform:translateY(var(--fade-up-distance))}to{opacity:1;transform:translateY(0)}}
+.bonjour{--fade-up-distance:16px;opacity:0}
+.home-subtitle{--fade-up-distance:8px;opacity:0}
+.hero.go .bonjour{animation:fadeUp 1.2s ease-out .25s forwards}
+.hero.go .home-subtitle{animation:fadeUp 1s ease-out .9s forwards}
+@media (prefers-reduced-motion:reduce){.bonjour,.home-subtitle{opacity:1!important;animation:none!important}}
+.toast{position:fixed;left:24px;right:24px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:#fff;font-size:12px;line-height:1.5;padding:10px 14px;border-radius:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #E3E4EC}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--mute);text-align:center}
+nav button.on{color:var(--ink)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="メインナビゲーション">
+<button data-a="tab" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-a="tab" data-v="phrase"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Phrase</button>
+<button data-a="tab" data-v="word"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1zM5 18a2 2 0 0 1 2-2h11"/></svg>Word</button>
+<button data-a="tab" data-v="conv"><svg viewBox="-2.6 -2.6 29.2 29.2"><path d="M15.5813 8.81641C17.3756 8.81641 19.0963 9.52916 20.365 10.7979C21.6336 12.0666 22.3464 13.7873 22.3464 15.5815C22.3507 16.9132 21.9571 18.2157 21.2162 19.3222L22.3464 22.3466L18.542 21.6621C17.6271 22.1083 16.6233 22.3423 15.6054 22.3466C14.5875 22.3509 13.5818 22.1253 12.6631 21.687C11.7444 21.2486 10.9365 20.6084 10.2996 19.8144C9.66273 19.0204 9.21321 18.0929 8.9846 17.1009C8.75599 16.109 8.75414 15.0783 8.97924 14.0856C9.20433 13.0928 9.65054 12.1637 10.2846 11.3674C10.9187 10.5711 11.7243 9.92816 12.6414 9.48647C13.5585 9.04478 14.5634 8.81574 15.5813 8.81641Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M16.5525 4.85289C15.4805 3.48884 14.0099 2.49299 12.3454 2.00398C10.6809 1.51497 8.90531 1.55715 7.26589 2.12464C5.62648 2.69214 4.20483 3.75669 3.19883 5.1701C2.19285 6.5835 1.65262 8.27542 1.65336 10.0103C1.64842 11.6594 2.1362 13.2724 3.05412 14.6424L1.65336 18.3672L5.02794 17.7623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>Conversation</button>
+<button data-a="tab" data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Quiz</button>
+</nav>
+<script>
+/* ===== コンテンツデータ(ここに追加・編集) =====
+ フレーズ: [フランス語, カタカナ, 日本語, 使う場面]  単語: [フランス語, カタカナ, 日本語, m|f]
+ 追加するときは各配列に1行足すだけでOKです。*/
+const P={"挨拶・返事":[["Bonjour.","ボンジュール","こんにちは",""],["Bonsoir.","ボンソワール","こんばんは",""],["Au revoir.","オ ルヴォワール","さようなら",""],["Merci.","メルスィ","ありがとう",""],["Merci beaucoup.","メルスィ ボク","ありがとうございます",""],["S’il vous plaît.","スィル ヴ プレ","お願いします",""],["Oui.","ウィ","はい",""],["Non.","ノン","いいえ",""],["Excusez-moi.","エクスキュゼ モワ","すみません（人に声をかける）",""],["Pardon.","パルドン","すみません／失礼",""],["Désolé.","デゾレ","ごめんなさい／申し訳ありません","男性が言うときの形"],["D’accord.","ダコール","わかりました／OKです",""],["C’est bon.","セ ボン","大丈夫です／OKです",""],["Pas de souci.","パ ドゥ スシ","大丈夫です／問題ありません",""],["Non merci.","ノン・メルシー","いいえ、結構です。",""],["C’est bon, merci.","セ ボン、メルスィ","もう大丈夫です、ありがとう。",""],["Ça va ?","サ ヴァ？","元気？／大丈夫？",""],["Ça va !","サ ヴァ！","元気です／大丈夫です",""],["Bonne journée !","ボンヌ ジュルネ！","良い一日を！",""],["Bonne soirée !","ボンヌ ソワレ！","良い夜を！",""],["De rien.","ドゥ リヤン","どういたしまして",""],["Voilà.","ヴワラ","はい、どうぞ／これです",""]],
+"自己紹介":[["Enchanté !","アンシャンテ！","はじめまして／お会いできて嬉しいです",""],["Je m’appelle 〇〇.","ジュ マペル 〇〇","私の名前は〇〇です。",""],["Je suis japonaise.","ジュ スュイ ジャポネーズ","私は日本人です。","女性が言うときの形"],["Je suis japonais.","ジュ スュイ ジャポネ","私は日本人です。","男性が言うときの形"],["Je viens du Japon.","ジュ ヴィアン デュ ジャポン","日本から来ました。",""],["Ravi de vous rencontrer.","ラヴィ ドゥ ヴ ランコントレ","お会いできて嬉しいです。",""],["Je suis très content.","ジュ スュイ トレ コンタン","とても嬉しいです。","男性が言うときの形"],["C’est ma première fois en France.","セ マ プルミエール フォワ アン フランス","フランスは初めてです。",""],["C’est ma deuxième fois en France.","セ マ ドゥズィエム フォワ アン フランス","フランスに来るのは2回目です。",""],["Vous parlez bien japonais !","ヴ パルレ ビヤン ジャポネ！","日本語が上手ですね",""],["J’ai appris un peu le français.","ジェ アプリ アン プ ル フランセ","フランス語を少し勉強してきました。",""],["J’aime la France.","ジェム ラ フランス","フランスが好きです。",""],["J’aime ça.","ジェム サ","これが好きです。",""],["J’aime voyager.","ジェム ヴォワイヤジェ","旅行するのが好きです。",""]],
+"レストラン・お店":[["Une table pour deux, s’il vous plaît.","ユヌ ターブル プール ドゥ、スィル ヴ プレ","2人用のテーブルをお願いします。",""],["J’ai une réservation.","ジェ ユヌ レゼルヴァスィオン","予約しています。",""],["Nous n’avons pas de réservation.","ヌ ナヴォン パ ドゥ レゼルヴァスィオン","予約していません。",""],["On peut entrer sans réservation ?","オン プ アントレ サン レゼルヴァスィオン？","予約なしでも入れますか？",""],["Nous sommes deux.","ヌ ソム ドゥ","2名です。",""],["Je voudrais commander, s’il vous plaît.","ジュ ヴドレ コマンデ、スィル ヴ プレ","注文したいです／注文をお願いします。",""],["Je voudrais ça, s’il vous plaît.","ジュ ヴドレ サ、スィル ヴ プレ","これをください。",""],["Deux de ça, s’il vous plaît.","エ ドゥ ドゥ サ、スィル ヴ プレ","これを2つお願いします。",""],["L’addition, s’il vous plaît.","ラディスィオン、スィル ヴ プレ","お会計お願いします。",""],["Je vais payer par carte.","ジュ ヴェ ペイエ パール カルト","クレジットカードで支払います。",""],["Par carte, s’il vous plaît.","パー カルト、シル ヴ プレ","カード払いでお願いします。",""],["La carte, s’il vous plaît.","ラ カルト、スィル ヴ プレ","メニューをお願いします。",""],["Pas encore. Un petit moment, s’il vous plaît.","パ ザンコール。アン プティ モマン、スィル ヴ プレ。","まだです。少し待ってください。",""],["Qu’est-ce que c’est ?","ケス ク セ？","これは何ですか？",""],["Combien ça coûte ?","コンビヤン サ クート？","これはいくらですか？",""],["Je regarde seulement.","ジュ ルガルド スルモン","見てるだけです。",""],["Où sont les toilettes ?","ウ ソン レ トワレット？","トイレはどこですか？",""],["Pour le plat, …","プール ル プラ","料理は〜",""],["Pour les boissons, …","プール レ ボワソン","飲み物は〜",""]],
+"交通":[["Où est la gare ?","ウ エ ラ ギャール？","駅はどこですか？",""],["Ce train va à ～ ?","ス トラン ヴァ ア ～？","この電車は〜に行きますか？",""],["C’est le bon train ?","セ ル ボン トラン？","この電車で合っていますか？",""]],
+"困ったとき":[["Je ne parle pas français.","ジュ ヌ パルル パ フランセ","フランス語が話せません。",""],["Vous parlez anglais ?","ヴ パルレ アングレ？","英語を話せますか？",""],["Je ne comprends pas.","ジュ ヌ コンプロン パ","分かりません。",""],["Encore une fois, s’il vous plaît.","アンコール ユヌ フォワ、スィル ヴ プレ","もう一度お願いします。",""],["Parlez plus lentement, s’il vous plaît.","パルレ プリュ ラントゥモン、スィル ヴ プレ","もう少しゆっくり話してください。",""],["Pardon ?","パードン？","何ですか？（聞き返す時）",""],["Attendez !","アトンデ！","待ってください！",""]],
+"気持ち・感想":[["C’est bon !","セボン！","おいしい！",""],["C’est très bon !","セ トレ ボン！","とてもおいしいです！",""],["C’est délicieux !","セ デリスィユー！","とてもおいしい！",""],["Je me régale !","ジュ ム レガル！","すごくおいしい！／めちゃくちゃ楽しんで食べています！",""],["C’est bien !","セ ビヤン！","いいね！",""],["C’est très beau !","セ トレ ボー！","とてもきれい！",""],["C’est super !","セ シュペール！","最高！／すごい！",""],["C’est génial !","セ ジェニアル！","最高！／すごくいい！",""],["J’adore !","ジャドール！","大好き！／すごく気に入った！",""]]};
+const W={"頻出単語":[["bien","ビヤン","良い／上手に"],["bon","ボン","良い／おいしい"],["très","トレ","とても"],["beaucoup","ボク","たくさん／とても"],["ça","サ","これ／それ"],["ici","イスィ","ここ"],["là bas","ラバ","そこ／あそこ"],["aujourd’hui","オジュルデュイ","今日"],["demain","ドゥマン","明日"],["encore","アンコール","まだ／もう一度／さらに"],["seulement","スルモン","だけ／のみ"],["avec","アヴェック","～と一緒に"],["sans","サン","～なしで"],["pour","プール","～のために／～用に"]],
+"レストラン":[["le menu","ムニュ","メニュー／セット","m"],["la carte","カルト","メニュー","f"],["le plat","プラ","料理／一皿","m"],["l’entrée","アントレ","前菜","f"],["le dessert","デセール","デザート","m"],["la boisson","ボワソン","飲み物","f"],["l’eau","オー","水","f"],["le vin","ヴァン","ワイン","m"],["le vin blanc","ヴァン ブラン","白ワイン","m"],["le vin rouge","ヴァン ルージュ","赤ワイン","m"],["le verre","ヴェール","グラス","m"],["la carafe","カラフ","カラフェ","f"],["la bouteille","ブテイユ","ボトル","f"],["le pain","パン","パン","m"],["le fromage","フロマージュ","チーズ","m"],["la viande","ヴィアンド","肉","f"],["le poisson","ポワソン","魚","m"],["le poulet","プレ","鶏肉","m"],["le bœuf","ブフ","牛肉","m"],["le porc","ポール","豚肉","m"],["l’addition","アディスィオン","お会計","f"],["la réservation","レゼルヴァスィオン","予約","f"]],
+"食べ物・味":[["bon","ボン","おいしい／良い"],["délicieux","デリスィユー","とてもおいしい"],["sucré","シュクレ","甘い"],["salé","サレ","塩辛い"],["épicé","エピセ","辛い／スパイスが効いた"],["chaud","ショ","熱い／温かい"],["froid","フロワ","冷たい"],["beau","ボ","美しい／素敵"],["magnifique","マニフィック","素晴らしい"]],
+"買い物":[["le prix","プリ","値段","m"],["l’euro","ウロ","ユーロ","m"],["la carte","カルト","カード","f"],["petit","プティ","小さい"],["grand","グラン","大きい"],["ouvert","ウヴェール","開いている"],["fermé","フェルメ","閉まっている"],["disponible","ディスポニーブル","利用可能／在庫がある"]],
+"交通・観光":[["la gare","ガール","駅","f"],["l’aéroport","アエロポール","空港","m"],["le train","トラン","電車","m"],["le métro","メトロ","地下鉄","m"],["le bus","ビュス","バス","m"],["le billet","ビエ","チケット","m"],["le ticket","ティケ","チケット","m"],["le départ","デパール","出発","m"],["l’arrivée","アリヴェ","到着","f"],["le retard","ルタール","遅延","m"],["la direction","ディレクスィオン","方向","f"],["l’entrée","アントレ","入り口","f"],["la sortie","ソルティ","出口","f"],["toilettes","トワレット","トイレ"],["la rue","リュ","通り","f"]],
+"建物":[["l’hôtel","オテル","ホテル","m"],["l’appartement","アパルトマン","アパート","m"],["la chambre","シャンブル","部屋","f"],["la clé","クレ","鍵","f"],["la porte","ポルト","ドア","f"],["l’entrée","アントレ","入口","f"],["la sortie","ソルティ","出口","f"],["l’adresse","アドレス","住所","f"],["le bagage","バガージュ","荷物","m"],["l’ascenseur","アサンスール","エレベーター","m"],["l’escalier","エスカリエ","階段","m"]]};
+const VB=[["être","エートル","ある・いる",[["suis","スュイ"],
+["es","エ"],
+["est","エ"],
+["sommes","ソム"],
+["êtes","ゼット"],
+["sont","ソン"]]],
+["avoir","アヴォワール","持つ／〜がある",[["ai","エ"],
+["as","ア"],
+["a","ア"],
+["avons","アヴォン"],
+["avez","アヴェ"],
+["ont","オン"]]],
+["aller","アレ","行く",[["vais","ヴェ"],
+["vas","ヴァ"],
+["va","ヴァ"],
+["allons","アロン"],
+["allez","アレ"],
+["vont","ヴォン"]]],
+["pouvoir","プヴォワール","〜できる、〜してもよい",[["peux","プ"],
+["peux","プ"],
+["peut","プ"],
+["pouvons","プヴォン"],
+["pouvez","プヴェ"],
+["peuvent","プーヴ"]]],
+["vouloir","ヴルワール","〜したい",[["veux","ヴ"],
+["veux","ヴ"],
+["veut","ヴ"],
+["voulons","ヴロン"],
+["voulez","ヴレ"],
+["veulent","ヴール"]]],
+["manger","マンジェ","食べる",[["mange","マンジュ"],
+["manges","マンジュ"],
+["mange","マンジュ"],
+["mangeons","マンジョン"],
+["mangez","マンジェ"],
+["mangent","マンジュ"]]],
+["marcher","マルシェ","歩く",[["marche","マルシュ"],
+["marches","マルシュ"],
+["marche","マルシュ"],
+["marchons","マルション"],
+["marchez","マルシェ"],
+["marchent","マルシュ"]]],
+["acheter","アシュテ","買う",[["achète","アシェット"],
+["achètes","アシェット"],
+["achète","アシェット"],
+["achetons","アシュトン"],
+["achetez","アシュテ"],
+["achètent","アシェット"]]],
+["parler","パルレ","話す",[["parle","パルル"],
+["parles","パルル"],
+["parle","パルル"],
+["parlons","パルロン"],
+["parlez","パルレ"],
+["parlent","パルル"]]],
+["voir","ヴォワール","見る",[["vois","ヴォワ"],
+["vois","ヴォワ"],
+["voit","ヴォワ"],
+["voyons","ヴォワイヨン"],
+["voyez","ヴォワイエ"],
+["voient","ヴォワ"]]],
+["boire","ボワール","飲む",[["bois","ボワ"],
+["bois","ボワ"],
+["boit","ボワ"],
+["buvons","ビュヴォン"],
+["buvez","ビュヴェ"],
+["boivent","ボワーヴ"]]],
+["comprendre","コンプランドル","理解する／分かる",[["comprends","コンプラン"],
+["comprends","コンプラン"],
+["comprend","コンプラン"],
+["comprenons","コンプロノン"],
+["comprenez","コンプレネ"],
+["comprennent","コンプレヌ"]]],
+["voyager","ヴォワイヤジェ","旅行する",[["voyage","ヴォワイヤージュ"],
+["voyages","ヴォワイヤージュ"],
+["voyage","ヴォワイヤージュ"],
+["voyageons","ヴォワイヤジョン"],
+["voyagez","ヴォワイヤジェ"],
+["voyagent","ヴォワイヤージュ"]]]];
+const WH=[["Qu'est-ce que / Quoi","セスク/クワ","何？",[["Qu’est-ce que c’est ?","ケス ク セ？","これは何ですか？"],
+["Qu’est-ce que vous recommandez ?","ケス ク ヴ レコマンデ？","おすすめは何ですか？"],
+["Qu’est-ce que vous prenez ?","ケス ク ヴ プルネ？","何を注文しますか？"],
+["Quoi ?","クワ？","何？"]]],
+["Qui","キ","誰？",[["Qui est-ce ?","キ エ ス？","これは誰ですか？"],
+["Qui vient ?","キ ヴィアン？","誰が来ますか？"],
+["À qui dois-je demander ?","ア キ ドワ ジュ ドゥマンデ？","誰に聞けばいいですか？"]]],
+["Où","ウ","どこ",[["Où sont les toilettes ?","ウ ソン レ トワレット？","トイレはどこですか？"],
+["Où est la gare ?","ウ エ ラ ガール？","駅はどこですか？"],
+["Où est l’appartement ?","ウ エ ラパルトマン？","アパートはどこですか？"],
+["Où sommes-nous ?","ウ ソム ヌ？","ここはどこですか？"]]],
+["Quand","カン","いつ？",[["Quand est le check-in ?","カン エ ル チェックイン？","チェックインはいつですか？"],
+["Quand arrivez-vous ?","カン アリヴェ ヴ？","いつ到着しますか？"],
+["Quand arrive le bus ?","カン アリーヴ ル ビュス？","バスはいつ来ますか？"]]],
+["Pourquoi","プルクワ","なぜ？",[["Pourquoi c’est fermé ?","プルクワ セ フェルメ？","なぜ閉まっているのですか？"],
+["Pourquoi est-ce en retard ?","プルクワ エ ス アン ルタール？","なぜ遅れているのですか？"]]],
+["Comment","コマン","どうやって？",[["Comment aller à la gare ?","コマン アレ ア ラ ガール？","どうやって行きますか？"],
+["Comment aller à l’aéroport ?","コマン アレ ア レロポール？","どうやって空港へ行きますか？"],
+["Comment payer par carte ?","コマン ペイエ パール カルト？","カードでどうやって支払いますか？"]]]];
+const NUM=[["zéro","ゼロ"],["un","アン"],["deux","ドゥ"],["trois","トロワ"],["quatre","カトル"],["cinq","サンク"],["six","スィス"],["sept","セット"],["huit","ユイット"],["neuf","ヌフ"],["dix","ディス"],["onze","オンズ"],["douze","ドゥーズ"],["treize","トレーズ"],["quatorze","カトルズ"],["quinze","カンズ"],["seize","セーズ"],["dix-sept","ディ セット"],["dix-huit","ディズ ュイット"],["dix-neuf","ディズ ヌフ"],["vingt","ヴァン"]];
+const TENS=[[30,"trente","トラント"],[40,"quarante","カラント"],[50,"cinquante","サンカント"],[60,"soixante","ソワサント"],[70,"soixante-dix","ソワサント ディス"],[80,"quatre-vingts","カトル ヴァン"],[90,"quatre-vingt-dix","カトル ヴァン ディス"],[100,"cent","ソン"]];
+const NT=[["Ça fait quinze euros.","サ フェ カンズ ウーロ","15ユーロです。(値段)"],["Il est huit heures.","イレ ユイ トゥール","8時です。(時刻)"],["Le douze mai.","ル ドゥーズ メ","5月12日。(日付)"],["Nous sommes quatre.","ヌ ソム カトル","4人です。(人数)"],["Zéro six, douze, trente-quatre.","ゼロ スィス ドゥーズ トラント カトル","06 12 34…(電話番号は2桁ずつ)"]];
+/* 会話: 1つ目の選択肢が正解(表示時にシャッフル) */
+const DL=[{n:"レストラン",s:[
+{q:["Bonjour. Vous êtes combien ?","ボンジュール ヴゼット コンビヤン","こんにちは。何名ですか？"],o:[["Nous sommes deux.","ヌ ソム ドゥ","2人です。"],["Je viens du Japon.","ジュ ヴィヤン デュ ジャポン","日本から来ました。"],["L’addition, s’il vous plaît.","ラディスィヨン スィル ヴー プレ","お会計をお願いします。"]],h:"人数を聞かれています。"},
+{q:["Vous avez réservé ?","ヴザヴェ レゼルヴェ","予約はしていますか？"],o:[["Non, je n’ai pas réservé.","ノン ジュ ネ パ レゼルヴェ","いいえ、予約していません。"],["Oui, c’est délicieux.","ウイ セ デリスィュー","はい、美味しいです。"],["Je prends ça.","ジュ プラン サ","これをお願いします。"]],h:"réservé は「予約した」。予約の有無を聞かれています。"},
+{q:["Qu’est-ce que vous désirez ?","ケス ク ヴ デズィレ","ご注文は？"],o:[["Je prends ça, s’il vous plaît.","ジュ プラン サ スィル ヴー プレ","これをお願いします。"],["Je suis fatigué(e).","ジュ スュイ ファティゲ","疲れました。"],["Où est la gare ?","ウ エ ラ ガール","駅はどこですか？"]],h:"désirez は「ご希望は」。注文を伝えましょう。"}]},
+{n:"パン屋",s:[
+{q:["Bonjour, vous désirez ?","ボンジュール ヴ デズィレ","いらっしゃいませ、何にしますか？"],o:[["Un croissant, s’il vous plaît.","アン クロワサン スィル ヴー プレ","クロワッサンをお願いします。"],["Je viens du Japon.","ジュ ヴィヤン デュ ジャポン","日本から来ました。"],["Au revoir.","オ ルヴォワール","さようなら。"]],h:"何が欲しいか聞かれています。"},
+{q:["Sur place ou à emporter ?","スュール プラス ウ ア アンポルテ","店内ですか、持ち帰りですか？"],o:[["À emporter, s’il vous plaît.","ア アンポルテ スィル ヴー プレ","持ち帰りでお願いします。"],["Enchanté(e).","アンシャンテ","はじめまして。"],["Ça va.","サ ヴァ","大丈夫です。"]],h:"à emporter は「持ち帰り」です。"},
+{q:["Ça fait deux euros cinquante.","サ フェ ドゥズーロ サンカント","2ユーロ50です。"],o:[["Je peux payer par carte ?","ジュ プー ペイエ パール カルト","カードで払えますか？"],["Enchanté(e).","アンシャンテ","はじめまして。"],["Vraiment ?","ヴレマン","本当に？"]],h:"金額を言われたので、支払いの話をしましょう。"}]},
+{n:"駅",s:[
+{q:["Bonjour. Je peux vous aider ?","ボンジュール ジュ プー ヴゼデ","こんにちは。お手伝いしましょうか？"],o:[["Un billet pour Paris, s’il vous plaît.","アン ビエ プール パリ スィル ヴー プレ","パリまでの切符をお願いします。"],["J’apprends le français.","ジャプラン ル フランセ","フランス語を勉強しています。"],["C’est magnifique.","セ マニフィーク","素敵です。"]],h:"用件を聞かれています。"},
+{q:["Aller simple ou aller-retour ?","アレ サンプル ウ アレ ルトゥール","片道ですか、往復ですか？"],o:[["Aller-retour, s’il vous plaît.","アレ ルトゥール スィル ヴー プレ","往復でお願いします。"],["Je suis japonais(e).","ジュ スュイ ジャポネ(ーズ)","私は日本人です。"],["De rien.","ドゥ リヤン","どういたしまして。"]],h:"aller simple=片道、aller-retour=往復。"},
+{q:["Quai numéro trois.","ケ ニュメロ トロワ","3番ホームです。"],o:[["Merci beaucoup !","メルスィ ボクー","どうもありがとう！"],["L’addition, s’il vous plaît.","ラディスィヨン スィル ヴー プレ","お会計をお願いします。"],["Je prends ça.","ジュ プラン サ","これをお願いします。"]],h:"案内してもらったのでお礼を言いましょう。"}]}];
+
+/* ヒアリングと受け答え: [聞かれる文, 補足(なければ null), [返答...]] */
+const HR=[["定番",[[["Bonjour, vous êtes combien ?","ボンジュール、ヴ ゼット コンビヤン？","何名様ですか？"],null,[["Je suis seule.","ジュ スュイ スル","1人です"],["Nous sommes deux.","ヌ ソム ドゥ","2人です"]]],[["Vous êtes deux ?","ヴ ゼット ドゥ？","お二人ですか？"],null,[["Oui, nous sommes deux.","ウィ、ヌ ソム ドゥ。","はい、2人です。"]]],[["Vous avez réservé ?","ヴ ザヴェ レゼルヴェ？","予約していますか？"],null,[["Oui, j’ai réservé.","ウィ、ジェ レゼルヴェ","はい、予約しています。"],["Non, je n’ai pas réservé.","ノン、ジュ ネ パ レゼルヴェ","いいえ、予約していません。"]]],[["Vous avez une réservation ?","ヴ ザヴェ ユヌ レゼルヴァスィオン？","ご予約はありますか？"],null,[]]]],["レストラン",[[["Vous préférez une table à l’intérieur ou en terrasse ?","ヴ プレフェレ ユヌ ターブル ア ランテリウール ウ アン テラス？","店内のテーブルとテラス、どちらがいいですか？"],["補足",["vous préférez＝どちらがお好みですか？","une table＝テーブル","à l’intérieur＝店内","en terrasse＝テラスで"]],[["À l’intérieur, s’il vous plaît.","ア ランテリウール、スィル ヴ プレ。","店内でお願いします。"],["En terrasse, s’il vous plaît.","アン テラス、スィル ヴ プレ。","テラスでお願いします。"]]],[["Vous avez choisi ?","ヴ ザヴェ ショワズィ？","お決まりですか？"],null,[["Pas encore, merci.","パ ザンコール、メルスィ","まだです、ありがとう。"]]],[["Vous êtes prêts ?","ヴ ゼット プレ？","ご注文の準備はできましたか？"],null,[]],[["Vous désirez ?","ヴ デジレ？","何になさいますか？／ご注文は？"],null,[]],[["Qu’est-ce que vous prenez ?","ケス ク ヴ プルネ？","何にしますか？"],["補足",["prendre＝取る／選ぶ／注文する"]],[]],[["Vous prenez quoi ?","ヴ プルネ コワ？","何にしますか？"],null,[]]]],["飲み物",[[["Vous voulez boire quelque chose ?","ヴ ヴレ ボワール ケルク ショーズ？","何か飲みますか？"],["補足",["boire＝飲む","quelque chose＝何か"]],[]],[["Vous voulez de l’eau ?","ヴ ヴレ ドゥ ロー？","お水はいりますか？"],null,[["Une carafe d’eau, s’il vous plaît.","ユヌ カラフ ドー、スィル ヴ プレ","お水をカラフェでお願いします。"]]],[["Eau plate ou gazeuse ?","オー プラットゥ ウ ガゾーズ？","普通の水ですか？炭酸水ですか？"],["補足",["eau plate＝普通の水","eau gazeuse＝炭酸水"]],[]],[["Rouge ou blanc ?","ルージュ ウ ブラン？","赤ですか？白ですか？"],["補足",["rouge＝赤","blanc＝白"]],[]],[["Un verre ou une bouteille ?","アン ヴェール ウ ユヌ ブテイユ？","グラスですか？ボトルですか？"],["補足",["un verre＝グラス1杯","une bouteille＝ボトル1本"]],[]],[["Une carafe ?","ユヌ カラフ？","カラフェですか？"],null,[]]]],["カフェ・パン屋",[[["Sur place ou à emporter ?","スュール プラス ウ ア アンポルテ？","店内ですか？持ち帰りですか？"],null,[["Sur place, s’il vous plaît.","スュール プラス、スィル ヴ プレ","店内でお願いします。"],["À emporter, s’il vous plaît.","ア アンポルテ、スィル ヴ プレ","持ち帰りでお願いします。"]]],[["Ce sera tout ?","ス スラ トゥ？","以上ですか？"],null,[["Oui, c’est tout, merci.","ウィ、セ トゥ、メルスィ","はい、以上です。ありがとう。"]]],[["Avec ceci ?","アヴェック ススィ？","こちらもですか？／これもお付けしますか？"],null,[]]]],["お店",[[["Vous cherchez quelque chose ?","ヴ シェルシェ ケルク ショーズ？","何かお探しですか？"],null,[["Je regarde, merci.","ジュ ルガルド、メルスィ","見ているだけです、ありがとう。"]]],[["Je peux vous aider ?","ジュ プ ヴ ゼデ？","お手伝いしましょうか？"],null,[]],[["Vous cherchez quelque chose en particulier ?","ヴ シェルシェ ケルク ショーズ アン パルティキュリエ？","何か特にお探しですか？"],null,[]]]],["洋服・雑貨店",[[["Quelle taille ?","ケル タイユ？","サイズは？"],null,[]],[["Vous voulez essayer ?","ヴ ヴレ エセイエ？","試着しますか？"],["補足",["essayer＝試す"]],[]],[["Quelle couleur ?","ケル クルール？","何色ですか？"],["補足",["couleur＝色"]],[]]]],["会計",[[["Vous payez comment ?","ヴ ペイエ コマン？","どうやって支払いますか？"],null,[["Par carte, s’il vous plaît.","パール カルト、スィル ヴ プレ","カードでお願いします。"]]],[["Avec ou sans contact ?","アヴェック ウ サン コンタクト？","タッチ決済ですか？"],["補足",["avec contact＝接触あり","sans contact＝非接触"]],[]],[["Vous voulez le ticket ?","ヴ ヴレ ル ティケ？","レシートはいりますか？"],["補足",["ticket＝レシート・伝票など"]],[]]]],["観光・街",[[["Vous avez besoin d’aide ?","ヴ ザヴェ ブゾワン デッド？","助けが必要ですか？"],null,[["Merci, ça va.","メルスィ、サ ヴァ","ありがとう、大丈夫です。"]]],[["Vous cherchez la gare ?","ヴ シェルシェ ラ ガール？","駅を探していますか？"],["補足",["chercher＝探す","la gare＝駅"]],[]],[["Vous êtes perdue ?","ヴ ゼット ペルデュ？","迷いましたか？"],["補足",["女性に対しては perdue、男性なら perdu"]],[]]]],["ホテル",[[["Vous avez le code ?","ヴ ザヴェ ル コード？","コードは持っていますか？"],null,[]],[["Tout va bien ?","トゥ ヴァ ビヤン？","問題ありませんか？／大丈夫ですか？"],null,[["Oui, tout va bien, merci.","ウィ、トゥ ヴァ ビヤン、メルスィ","はい、大丈夫です。ありがとう。"]]]]],["聞き取れない時",[[["Pardon ?","パルドン？","えっ？／すみません、もう一度お願いします。"],null,[]],[["Vous pouvez répéter, s’il vous plaît ?","ヴ プヴェ レペテ、スィル ヴ プレ？","もう一度言っていただけますか？"],null,[]],[["Plus lentement, s’il vous plaît.","プリュ ラントゥマン、スィル ヴ プレ","もう少しゆっくりお願いします。"],null,[]]],"phrase"]];
+/* ===== ロジック ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),sh=a=>[...a].sort(()=>Math.random()-.5);
+let S={speed:'slow',stat:{},lv:{},hist:[],last:''};
+const PL=Object.entries(P).flatMap(([c,a])=>a.map(x=>[...x,c]));
+const ALL={};
+PL.forEach(x=>ALL[x[0]]=x);Object.values(W).flat().forEach(x=>ALL[x[0]]=x);WH.forEach(x=>ALL[x[0]]=x);NT.forEach(x=>ALL[x[0]]=x);
+DL.forEach(d=>d.s.forEach(s=>{ALL[s.q[0]]=s.q;s.o.forEach(o=>ALL[o[0]]=o)}));
+/* ---- 出題項目のID(同じ綴りが複数カテゴリーにあっても記録が混ざらないよう カテゴリー付きで一意にする) ---- */
+const ITEM={},IDOF=new Map(),BYFR={};
+function reg(id,it){ITEM[id]=it;IDOF.set(it,id);(BYFR[it[0]]=BYFR[it[0]]||[]).push(id)}
+Object.entries(W).forEach(([c,a])=>a.forEach(x=>reg('w:'+c+':'+x[0],x)));
+PL.forEach(x=>reg('p:'+x[4]+':'+x[0],x));
+DL.forEach(d=>d.s.forEach(s=>reg('d:'+d.n+':'+s.q[0],s.q)));
+/* ---- 学習記録の保存(localStorage) ----
+ 保存するのは「Levelごとの正解数・不正解数」と「項目ごとの正解数・不正解数(=苦手判定の元)」だけ。
+ 形式: {version, levels:{"1":[正解,不正解],...}, stats:{項目ID:[正解,不正解]}} / 将来の変更は upgrade() で version ごとに変換する */
+const DATA_KEY='fr-learning-data',OLD_KEY='fr1',DATA_VERSION=1;
+let warned=false,memOnly=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const pair=v=>Array.isArray(v)&&v.length==2&&v.every(n=>Number.isInteger(n)&&n>=0);
+function warnOnce(){if(warned)return;warned=true;const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='この端末・ブラウザでは学習記録を保存できません。アプリを閉じると記録は消えます。';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
+const blank=()=>({version:DATA_VERSION,levels:{},stats:{}});
+function clean(o){const d=blank();
+if(o&&o.levels&&typeof o.levels=='object')Object.entries(o.levels).forEach(([k,v])=>{if(/^[1-4]$/.test(k)&&pair(v))d.levels[k]=[v[0],v[1]]});
+if(o&&o.stats&&typeof o.stats=='object')Object.entries(o.stats).forEach(([k,v])=>{if(pair(v))d.stats[k]=[v[0],v[1]]});return d}
+function upgrade(o){return o}
+function readData(){const raw=store.get(DATA_KEY);if(memOnly||raw==null)return {version:DATA_VERSION,levels:S.lv,stats:S.stat};
+try{const o=JSON.parse(raw);if(!o||typeof o!='object'||o.version>DATA_VERSION)throw 0;return clean(upgrade(o))}catch(e){store.set(DATA_KEY+'-corrupt',raw);return blank()}}
+function writeData(d){S.stat=d.stats;S.lv=d.levels;if(memOnly||!store.set(DATA_KEY,JSON.stringify(d))){memOnly=true;warnOnce()}}
+/* 旧データ(fr1)から 正解数・不正解数・苦手 を一度だけ移行。綴りが複数項目に当てはまるもの・今は存在しない項目は混ざるので移行しない */
+function migrateOld(){const raw=store.get(OLD_KEY);if(raw==null)return null;let o;try{o=JSON.parse(raw)}catch(e){return null}
+const d=blank();
+if(o&&o.lv&&typeof o.lv=='object')Object.entries(o.lv).forEach(([k,v])=>{if(/^[1-4]$/.test(k)&&pair(v))d.levels[k]=[v[0],v[1]]});
+if(o&&o.stat&&typeof o.stat=='object')Object.entries(o.stat).forEach(([fr,v])=>{const ids=BYFR[fr];if(ids&&ids.length==1&&pair(v))d.stats[ids[0]]=[v[0],v[1]]});return d}
+function loadData(){const raw=store.get(DATA_KEY);let d,old=null;
+if(raw!=null)d=readData();else{old=migrateOld();d=old||blank()}
+S.stat=d.stats;S.lv=d.levels;
+if(raw==null){if(store.set(DATA_KEY,JSON.stringify(d))){if(old)store.del(OLD_KEY)}else{memOnly=true;warnOnce()}}}
+loadData();
+/* ---- 音声(fr-FR / ゆっくり・普通) ---- */
+const HAS=('speechSynthesis' in window);let voice;
+function pv(){const v=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith('fr'));voice=v.find(x=>/fr-FR/i.test(x.lang.replace('_','-'))&&/Google|Thomas|Amelie|Audrey|Marie|Premium|Enhanced/i.test(x.name))||v.find(x=>/fr-FR/i.test(x.lang.replace('_','-')))||v[0]}
+if(HAS){pv();speechSynthesis.onvoiceschanged=pv}
+function say(t,el,cb){if(!HAS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=S.speed=='slow'?.55:.95;
+document.querySelectorAll('.on').forEach(e=>e.classList.contains('pl')&&e.classList.remove('on'));if(el)el.classList.add('on');
+u.onend=()=>{el&&el.classList.remove('on');cb&&cb()};u.onerror=()=>el&&el.classList.remove('on');speechSynthesis.speak(u)}
+function rec(k,ok,lv){if(!k)return;const d=readData();const s=d.stats[k]||[0,0];s[ok?0:1]++;d.stats[k]=s;if(lv){const l=d.levels[lv]||[0,0];l[ok?0:1]++;d.levels[lv]=l}S.last=new Date().toLocaleString('ja-JP');writeData(d)}
+const weak=()=>Object.entries(S.stat).filter(([k,v])=>v[1]>v[0]&&ITEM[k]).map(([k])=>k);
+/* ---- 検索インデックス ---- */
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'");
+const KW={"挨拶":"greeting salutation","挨拶・返事":"greeting salutation","レストラン・お店":"restaurant shop store boutique shopping magasin","交通":"transport train gare station metro","気持ち・感想":"feeling emotion impression","レストラン":"restaurant","買い物":"shopping magasin achat","自己紹介":"introduction presentation","困ったとき":"help aide trouble","気持ち":"feeling emotion","頻出単語":"common","観光":"tourism tourisme sightseeing","食べ物・味":"food taste flavor gout","交通・観光":"transport tourism tourisme train station gare","建物":"building batiment immeuble","駅・空港":"station gare airport aeroport","動詞":"verb verbe","疑問詞":"question interrogative","数字":"number nombre chiffre","定番":"basic standard","飲み物":"drink boisson","カフェ・パン屋":"cafe boulangerie bakery","お店":"shop store boutique","洋服・雑貨":"clothes vetement","会計":"payment paiement addition","観光・街中":"tourism street ville","洋服・雑貨店":"clothes vetement","観光・街":"tourism street ville","ホテル":"hotel airbnb","聞き取れない時":"repeat repeter"};
+const IDX=[];
+function add(fr,ka,ja,type,cat,go,key,extra){IDX.push({fr,ka,ja,type,cat,go,key:key||fr,t:norm([fr,ka,ja,type,cat,KW[cat]||'',extra||''].join(' '))})}
+Object.entries(P).forEach(([c,a])=>a.forEach(x=>add(x[0],x[1],x[2],'Phrase',c,{tab:'phrase',cat:c},0,x[3])));
+Object.entries(W).forEach(([c,a])=>a.forEach(x=>add(x[0],x[1],x[2],'Word',c,{tab:'word',wsub:'単語',wcat:c})));
+VB.forEach(v=>add(v[0],v[1],v[2],'Word','動詞',{tab:'word',wsub:'動詞'},0,v[3].map(f=>f[0]+' '+f[1]).join(' ')));
+WH.forEach(x=>add(x[0],x[1],x[2],'Word','疑問詞',{tab:'word',wsub:'疑問詞'},0,x[3].map(e=>e.join(' ')).join(' ')));
+NUM.forEach((n,i)=>add(n[0],n[1],String(i),'Word','数字',{tab:'word',wsub:'数字'}));
+TENS.forEach(n=>add(n[1],n[2],String(n[0]),'Word','数字',{tab:'word',wsub:'数字'}));
+HR.forEach(c=>c[1].forEach(x=>{const ex=x[1]?x[1][1].join(' '):'';add(x[0][0],x[0][1],x[0][2],'Conversation',c[0],{tab:'conv',cat:c[0]},x[0][0],ex);x[2].forEach(a=>add(a[0],a[1],a[2],'Conversation',c[0],{tab:'conv',cat:c[0]},x[0][0]))}));
+/* ---- 画面部品 ---- */
+let V={tab:'home',sub:'',cat:Object.keys(P)[0],wsub:'単語',wcat:'頻出単語',arg:null,q:null,focus:null};
+const ico=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#4D51BD"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>`;
+const play=(t,s=24)=>`<button class="pl" data-a="say" data-t="${esc(t)}" aria-label="再生">${ico(s)}</button>`;
+const hdr=(title,back)=>`<div class="hd">${back?'<button class="bk" data-a="back" aria-label="戻る">‹</button>':''}<h1>${title}</h1><button class="pill ${S.speed}" data-a="spd" aria-label="再生速度 ${S.speed=='slow'?'ゆっくり':'普通'}(押すと切り替え)"><i></i><span>${S.speed=='slow'?'Slow':'Normal'}</span></button></div>`;
+const tabs=(l,cur,a)=>`<div class="tabs" role="tablist">${l.map(c=>`<button class="${c==cur?'on':''}" data-a="${a}" data-v="${esc(c)}">${c}</button>`).join('')}</div>`;
+const chips=(l,cur,a)=>`<div class="chips">${l.map(c=>`<button class="${c==cur?'on':''}" data-a="${a}" data-v="${esc(c)}">${c}</button>`).join('')}</div>`;
+const topbar=(h,t)=>`<div class="top">${h}${t||''}</div>`;
+const card=(it,o={})=>`<div class="cd" data-fk="${esc(it[0])}"${o.open?` data-a="open" data-k="${esc(it[0])}"`:''}${o.go!=null?` data-a="goto" data-i="${o.go}"`:''}>${play(it[0])}<div class="tx">${o.meta?`<div class="mt"><b>${o.meta[0]}</b> · ${o.meta[1]}</div>`:''}<div class="fr">${it[0]}</div>${it[1]?`<div class="ka">${it[1]}</div>`:''}<div class="ja">${it[2]}${o.gender&&it[3]=='m'?'<span class="gn">男性名詞</span>':o.gender&&it[3]=='f'?'<span class="gn">女性名詞</span>':''}</div></div></div>`;
+/* ---- Home / 検索 ---- */
+function home(){return `<div class="home"><button class="sbtn" data-a="srch" aria-label="検索"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button><div class="hero"><h1 class="bonjour">Bonjour</h1><p class="home-subtitle">Parlons français ensemble.</p></div><div class="sbw"><div class="sb"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="フランス語・日本語で検索"><button class="x" data-a="clr" aria-label="消す・閉じる">×</button></div></div><div id="res"></div></div>`}
+function results(v){const ts=norm(v).trim().split(/\s+/).filter(Boolean),q0=norm(v).trim();
+const m=[];IDX.forEach((x,i)=>{if(ts.every(t=>x.t.includes(t))){const f=norm(x.fr);m.push([f.startsWith(q0)?0:f.includes(q0)?1:2,i])}});
+m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+if(!m.length)return `<div class="emp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#989CAE" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><b>該当するコンテンツがありません</b>別のキーワードでお試しください。</div>`;
+return m.slice(0,40).map(([,i])=>{const x=IDX[i];return card([x.fr,x.ka,x.ja],{go:i,meta:[x.type,x.cat]})}).join('')}
+function doSearch(v){$('#res').innerHTML=v.trim()?results(v):''}
+function openSearch(on){$('.home').classList.toggle('s',on);document.body.classList.toggle('hm',!on);if(on)$('#q').focus();else{$('#q').value='';$('#res').innerHTML=''}}
+/* ---- Phrase ---- */
+function phrase(){if(V.arg){const it=ALL[V.arg];return topbar(hdr('Phrase',1))+`<div class="ls">${card(it)}${it[3]&&it[3].length>1?`<div class="cd" style="display:block"><span class="lb">使う場面</span><div class="ja" style="font-size:14px;line-height:1.6">${it[3]}</div></div>`:''}</div>`}
+return topbar(hdr('Phrase'),tabs(Object.keys(P),V.cat,'cat'))+`<div class="ls">${P[V.cat].map(x=>card(x,{open:1})).join('')}</div>`}
+/* ---- Word ---- */
+const LAB=["Je","Tu","Il / Elle","Nous","Vous","Ils / Elles"];
+function verbs(){return VB.map(v=>`<div class="cd vb vv" data-fk="${esc(v[0])}"><div class="gr">${play(v[0])}<div class="tx"><div class="fr">${v[0]}</div><div class="ka">${v[1]}</div><div class="ja">${v[2]}</div></div></div><div class="dv"></div>${v[3].map((f,i)=>`<div class="rw"><span class="sb">${LAB[i]}</span><span class="fr">${f[0]}</span><span class="kk">${f[1]}</span>${play(f[0])}</div>`).join('')}</div>`).join('')}
+function whs(){return WH.map(x=>`<div class="cd vb" data-fk="${esc(x[0])}"><div class="gr">${play(x[0])}<div class="tx"><div class="fr">${x[0]}</div><div class="ka">${x[1]}</div><div class="ja">${x[2]}</div></div></div><div class="dv" style="margin:12px 0 0"></div><div style="padding-bottom:8px">${x[3].map(e=>`<div class="gr" style="padding:12px 0 0">${play(e[0])}<div class="tx"><div class="fr">${e[0]}</div><div class="ka">${e[1]}</div><div class="ja">${e[2]}</div></div></div>`).join('')}</div></div>`).join('')}
+function nums(){const g=(l)=>`<div class="gd">${l.map(n=>`<button data-a="say" data-t="${esc(n[1])}" data-fk="${esc(n[1])}"><span class="n">${n[0]}</span><span class="fr">${n[1]}</span><span class="ka">${n[2]}</span></button>`).join('')}</div>`;
+return `<div class="sh">0〜20</div>${g(NUM.map((n,i)=>[i,n[0],n[1]]))}<div class="sh">30〜100</div>${g(TENS.map(n=>[n[0],n[1],n[2]]))}<div class="note">21〜69は「vingt et un」「vingt-deux」のように十の位＋一の位。70〜99は「60＋10」「4×20＋…」の数え方になります。</div><div class="sh">旅行で聞く数字</div>${NT.map(x=>card(x)).join('')}`}
+function word(){const s=V.wsub;
+const t=hdr('Word')+tabs(['単語','動詞','疑問詞','数字'],s,'wsub')+(s=='単語'?chips(Object.keys(W),V.wcat,'wcat'):'');
+return topbar('',t.replace('<div class="hd">','<div class="hd">'))+`<div class="ls">${s=='単語'?W[V.wcat].map(x=>card(x,{gender:1})).join(''):s=='動詞'?verbs():s=='疑問詞'?whs():nums()}</div>`}
+/* ---- Conversation ---- */
+function conv(){const c=HR.find(c=>c[0]==V.cat)||HR[0];
+const sec=(tag,o,note)=>`<div class="gs"><span class="tg ${tag=='Question'?'q':'a'}">${tag}</span><div class="gr">${play(o[0])}<div class="tx"><div class="fr">${o[0]}</div><div class="ka">${o[1]}</div><div class="ja">${o[2]}</div></div></div>${note?`<div class="nt"><b>${note[0]}</b>${note[1].map(t=>`<div>${t}</div>`).join('')}</div>`:''}</div>`;
+return topbar(hdr('Conversation'),tabs(HR.map(c=>c[0]),c[0],'cat'))+`<div class="ls">${c[2]=='phrase'?c[1].map(x=>card(x[0])).join(''):c[1].map(x=>`<div class="cd gp" data-fk="${esc(x[0][0])}">${sec('Question',x[0],x[1])}${x[2].map(a=>sec('Answer',a)).join('')}</div>`).join('')}</div>`}
+/* ---- Quiz ---- */
+function quiz(){const q=V.q;
+if(V.sub=='weak'){const k=weak();return topbar(hdr('苦手を復習',1))+`<div class="ls">${k.length?k.map(x=>card(ITEM[x])).join(''):'<div class="emp"><b>苦手な項目はありません</b>クイズに挑戦してみましょう。</div>'}</div>`}
+if(!q){const ts=['単語','フレーズ','短い会話','旅行シーン'],w=weak().length;
+return topbar(hdr('Quiz'))+`<div class="ls">${ts.map((t,i)=>{const l=S.lv[i+1];return `<button class="cd lvc" data-a="startq" data-v="${i+1}"><div class="tx"><div class="lt">Level ${i+1}</div><div class="ja">${t}</div></div>${l?`<span class="rt">正解率 ${Math.round(l[0]/(l[0]+l[1])*100)}%</span>`:''}<span class="cv">›</span></button>`}).join('')}<button class="cd lvc" data-a="weakq"><div class="tx"><div class="lt">苦手を復習</div><div class="ja">${w}件</div></div><span class="cv">›</span></button></div>`}
+if(q.i>=q.l.length)return topbar(hdr('Level '+q.lv,1))+`<div class="ls"><div class="cd qz"><div class="lt">結果</div><div class="fr" style="font-size:32px">${q.sc} / ${q.l.length}</div></div><button class="bt" data-a="startq" data-v="${q.lv}">もう一度</button><button class="bt s" data-a="weakq">苦手を復習</button><button class="bt s" data-a="qend">Quizに戻る</button></div>`;
+const c=q.l[q.i],it=c.it;
+return topbar(hdr('Level '+q.lv,1).replace('class="hd"','class="hd qh"'))+`<div class="ls qs"><div class="qn">${q.i+1} / ${q.l.length}</div><div class="qa0"><button class="pl qp" data-a="say" data-t="${esc(it[0])}" aria-label="再生">${ico(60)}</button><div class="qq">この意味は？</div></div>
+${c.ch.map((t,j)=>{let k='';if(q.p!=null){if(t==it[2])k='ok';else if(q.p==j)k='ng'}return `<button class="ch ${k}" data-a="qa" data-j="${j}">${t}</button>`}).join('')}
+${q.p!=null?`<div><span class="rs ${c.ch[q.p]==it[2]?'ok':'ng'}">${c.ch[q.p]==it[2]?'正解':'不正解'}</span></div>${card(it)}<button class="bt" data-a="qnext">次へ</button>`:''}</div>`}
+function startQ(lv){const pool=lv==1?Object.values(W).flat():lv==2?PL.filter(x=>['挨拶・返事','気持ち・感想','自己紹介'].includes(x[4])):lv==3?DL.flatMap(d=>d.s.map(s=>s.q)):PL.filter(x=>['レストラン・お店','交通','困ったとき'].includes(x[4]));
+V.q={lv,i:0,sc:0,p:null,l:sh(pool).slice(0,10).map(it=>({it,ch:sh([it[2],...sh(pool.filter(x=>x[2]!=it[2])).slice(0,3).map(x=>x[2])])}))};render();scrollTo(0,0);say(V.q.l[0].it[0],document.querySelector('.qp'))}
+/* ---- 描画・操作 ---- */
+/* 横スクロールのタブ(.tabs / .chips)共通処理: 再描画してもスクロール位置を保ち、選択中が画面外のときだけ最小限動かす */
+let lastKey='';
+const SCR='.tabs,.chips';
+function reveal(box){const on=box.querySelector('button.on');if(!on)return;const c=box.getBoundingClientRect(),r=on.getBoundingClientRect(),pad=24;
+if(r.left<c.left+pad)box.scrollLeft+=r.left-c.left-pad;else if(r.right>c.right-pad)box.scrollLeft+=r.right-c.right+pad}
+/* Home見出しのFade Up: 画面に実際に表示され、フォントが用意できてから再生する(読み込み中・非表示の間に終わってしまわないように) */
+function armHero(){const h=document.querySelector('.hero');if(!h)return;let done=false;
+const go=()=>{if(!done){done=true;h.classList.add('go')}};
+const start=()=>{const r=()=>requestAnimationFrame(()=>requestAnimationFrame(go));const f=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(x=>setTimeout(x,1200))]):Promise.resolve();f.then(r,r)};
+const whenVisible=cb=>{if(document.visibilityState=='visible')cb();else document.addEventListener('visibilitychange',function f(){if(document.visibilityState=='visible'){document.removeEventListener('visibilitychange',f);cb()}})};
+if(!('IntersectionObserver' in window)){whenVisible(start);return}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();whenVisible(start)}});io.observe(h);
+setTimeout(()=>{if(document.visibilityState=='visible'){io.disconnect();start()}},10000)}
+function render(){const t=V.tab;document.body.classList.toggle('hm',t=='home');
+const prev=[...document.querySelectorAll(SCR)].map(e=>e.scrollLeft);
+$('#app').innerHTML={home,phrase,word,conv,quiz}[t]();
+const boxes=[...document.querySelectorAll(SCR)],key=t+'|'+(V.arg?'d':'')+'|'+boxes.length;
+boxes.forEach((e,i)=>{if(key==lastKey&&prev[i]!=null)e.scrollLeft=prev[i];reveal(e)});lastKey=key;if(t=='home')armHero();
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==t))}
+function go(){render();scrollTo(0,0);if(V.focus){const e=[...document.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk==V.focus);V.focus=null;if(e){e.scrollIntoView({block:'center'});e.classList.add('fl')}}}
+document.addEventListener('input',e=>{if(e.target.id=='q')doSearch(e.target.value)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,k=el.dataset.k;
+if(a=='say'){say(el.dataset.t,el);const t=el.dataset.t;if(ALL[t]){S.hist=[t,...S.hist.filter(x=>x!=t)].slice(0,12);S.last=new Date().toLocaleString('ja-JP')}}
+else if(a=='spd'){S.speed=S.speed=='slow'?'normal':'slow';render()}
+else if(a=='tab'){V={tab:v,sub:'',cat:v=='conv'?'定番':Object.keys(P)[0],wsub:'単語',wcat:'頻出単語',arg:null,q:null,focus:null};go()}
+else if(a=='cat'){V.cat=v;V.arg=null;go()}
+else if(a=='wsub'){V.wsub=v;go()}
+else if(a=='wcat'){V.wcat=v;go()}
+else if(a=='open'){V.arg=k;go()}
+else if(a=='back'){if(V.q)V.q=null;else if(V.sub)V.sub='';else V.arg=null;go()}
+else if(a=='goto'){const x=IDX[+el.dataset.i],g=x.go;V={tab:g.tab,sub:'',cat:g.cat||Object.keys(P)[0],wsub:g.wsub||'単語',wcat:g.wcat||'頻出単語',arg:null,q:null,focus:x.key};go()}
+else if(a=='srch')openSearch(true);
+else if(a=='clr'){const i=$('#q');if(i.value){i.value='';doSearch('');i.focus()}else openSearch(false)}
+else if(a=='startq')startQ(+v);
+else if(a=='weakq'){V.q=null;V.sub='weak';go()}
+else if(a=='qa'){const q=V.q;if(q.p!=null)return;const c=q.l[q.i];q.p=+el.dataset.j;const ok=c.ch[q.p]==c.it[2];if(ok)q.sc++;rec(IDOF.get(c.it),ok,q.lv);render()}
+else if(a=='qnext'){V.q.i++;V.q.p=null;render();scrollTo(0,0);const c=V.q.l[V.q.i];if(c)say(c.it[0],document.querySelector('.qp'))}
+else if(a=='qend'){V.q=null;go()}});
+render();
+</script></body></html>
