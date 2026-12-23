@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
 .home{padding:0 24px;position:relative}
 .sbtn{position:absolute;top:calc(max(env(safe-area-inset-top,0px),44px) + 16px);right:24px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--main);display:grid;place-items:center}
 .home.s .sbtn,.home:not(.s) .sbw{display:none}
-.hero{padding-top:39.7vh}
+.hero{padding-top:calc(157.4*var(--u));text-align:center}
 .hero h1{margin:0;font-family:Lora,Georgia,serif;font-weight:500;font-size:48px;line-height:55px;color:#fff}
 .hero p{margin:12px 0 0;font-family:Lora,Georgia,serif;font-size:12px;line-height:17px;color:#fff}
 .sbw{margin-top:96px}
@@ -109,6 +109,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--main);outline-o
 .hero.go .home-subtitle{animation:fadeUp 1s ease-out .9s forwards}
 @media (prefers-reduced-motion:reduce){.bonjour,.home-subtitle{opacity:1!important;animation:none!important}}
 .toast{position:fixed;left:24px;right:24px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:#fff;font-size:12px;line-height:1.5;padding:10px 14px;border-radius:8px}
+:root{--u:min(1px,calc(100vh/812))}
+@supports (height:100svh){:root{--u:min(1px,calc(100svh/812))}}
+.prog{margin-top:calc(51.6*var(--u))}
+.pr-ring{position:relative;width:calc(234*var(--u));height:calc(234*var(--u));margin:0 auto}
+.pr-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.pr-num{position:absolute;left:0;right:0;top:calc(50% - 29px);text-align:center;color:#fff;font-size:48px;line-height:48px;font-weight:500;letter-spacing:-.02em}
+.pr-num i{font-style:normal;font-size:22px;letter-spacing:0;margin-left:2px}
+.pr-s{position:absolute;left:0;right:0;text-align:center;font-size:10px;line-height:14px;color:rgba(255,255,255,.6)}
+.pr-s1{top:calc(50% + 26.5px)}.pr-s2{top:calc(50% + 40.5px)}
+.pr-stats{display:grid;grid-template-columns:130px 130px;justify-content:center;margin-top:calc(44*var(--u));color:#fff;text-align:center}
+.pr-stats span{display:block;font-size:11px;line-height:16px}
+.pr-stats b{display:block;font-size:28px;line-height:34px;font-weight:600}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #E3E4EC}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--mute);text-align:center}
 nav button.on{color:var(--ink)}
@@ -257,7 +269,7 @@ const DL=[{n:"レストラン",s:[
 const HR=[["定番",[[["Bonjour, vous êtes combien ?","ボンジュール、ヴ ゼット コンビヤン？","何名様ですか？"],null,[["Je suis seule.","ジュ スュイ スル","1人です"],["Nous sommes deux.","ヌ ソム ドゥ","2人です"]]],[["Vous êtes deux ?","ヴ ゼット ドゥ？","お二人ですか？"],null,[["Oui, nous sommes deux.","ウィ、ヌ ソム ドゥ。","はい、2人です。"]]],[["Vous avez réservé ?","ヴ ザヴェ レゼルヴェ？","予約していますか？"],null,[["Oui, j’ai réservé.","ウィ、ジェ レゼルヴェ","はい、予約しています。"],["Non, je n’ai pas réservé.","ノン、ジュ ネ パ レゼルヴェ","いいえ、予約していません。"]]],[["Vous avez une réservation ?","ヴ ザヴェ ユヌ レゼルヴァスィオン？","ご予約はありますか？"],null,[]]]],["レストラン",[[["Vous préférez une table à l’intérieur ou en terrasse ?","ヴ プレフェレ ユヌ ターブル ア ランテリウール ウ アン テラス？","店内のテーブルとテラス、どちらがいいですか？"],["補足",["vous préférez＝どちらがお好みですか？","une table＝テーブル","à l’intérieur＝店内","en terrasse＝テラスで"]],[["À l’intérieur, s’il vous plaît.","ア ランテリウール、スィル ヴ プレ。","店内でお願いします。"],["En terrasse, s’il vous plaît.","アン テラス、スィル ヴ プレ。","テラスでお願いします。"]]],[["Vous avez choisi ?","ヴ ザヴェ ショワズィ？","お決まりですか？"],null,[["Pas encore, merci.","パ ザンコール、メルスィ","まだです、ありがとう。"]]],[["Vous êtes prêts ?","ヴ ゼット プレ？","ご注文の準備はできましたか？"],null,[]],[["Vous désirez ?","ヴ デジレ？","何になさいますか？／ご注文は？"],null,[]],[["Qu’est-ce que vous prenez ?","ケス ク ヴ プルネ？","何にしますか？"],["補足",["prendre＝取る／選ぶ／注文する"]],[]],[["Vous prenez quoi ?","ヴ プルネ コワ？","何にしますか？"],null,[]]]],["飲み物",[[["Vous voulez boire quelque chose ?","ヴ ヴレ ボワール ケルク ショーズ？","何か飲みますか？"],["補足",["boire＝飲む","quelque chose＝何か"]],[]],[["Vous voulez de l’eau ?","ヴ ヴレ ドゥ ロー？","お水はいりますか？"],null,[["Une carafe d’eau, s’il vous plaît.","ユヌ カラフ ドー、スィル ヴ プレ","お水をカラフェでお願いします。"]]],[["Eau plate ou gazeuse ?","オー プラットゥ ウ ガゾーズ？","普通の水ですか？炭酸水ですか？"],["補足",["eau plate＝普通の水","eau gazeuse＝炭酸水"]],[]],[["Rouge ou blanc ?","ルージュ ウ ブラン？","赤ですか？白ですか？"],["補足",["rouge＝赤","blanc＝白"]],[]],[["Un verre ou une bouteille ?","アン ヴェール ウ ユヌ ブテイユ？","グラスですか？ボトルですか？"],["補足",["un verre＝グラス1杯","une bouteille＝ボトル1本"]],[]],[["Une carafe ?","ユヌ カラフ？","カラフェですか？"],null,[]]]],["カフェ・パン屋",[[["Sur place ou à emporter ?","スュール プラス ウ ア アンポルテ？","店内ですか？持ち帰りですか？"],null,[["Sur place, s’il vous plaît.","スュール プラス、スィル ヴ プレ","店内でお願いします。"],["À emporter, s’il vous plaît.","ア アンポルテ、スィル ヴ プレ","持ち帰りでお願いします。"]]],[["Ce sera tout ?","ス スラ トゥ？","以上ですか？"],null,[["Oui, c’est tout, merci.","ウィ、セ トゥ、メルスィ","はい、以上です。ありがとう。"]]],[["Avec ceci ?","アヴェック ススィ？","こちらもですか？／これもお付けしますか？"],null,[]]]],["お店",[[["Vous cherchez quelque chose ?","ヴ シェルシェ ケルク ショーズ？","何かお探しですか？"],null,[["Je regarde, merci.","ジュ ルガルド、メルスィ","見ているだけです、ありがとう。"]]],[["Je peux vous aider ?","ジュ プ ヴ ゼデ？","お手伝いしましょうか？"],null,[]],[["Vous cherchez quelque chose en particulier ?","ヴ シェルシェ ケルク ショーズ アン パルティキュリエ？","何か特にお探しですか？"],null,[]]]],["洋服・雑貨店",[[["Quelle taille ?","ケル タイユ？","サイズは？"],null,[]],[["Vous voulez essayer ?","ヴ ヴレ エセイエ？","試着しますか？"],["補足",["essayer＝試す"]],[]],[["Quelle couleur ?","ケル クルール？","何色ですか？"],["補足",["couleur＝色"]],[]]]],["会計",[[["Vous payez comment ?","ヴ ペイエ コマン？","どうやって支払いますか？"],null,[["Par carte, s’il vous plaît.","パール カルト、スィル ヴ プレ","カードでお願いします。"]]],[["Avec ou sans contact ?","アヴェック ウ サン コンタクト？","タッチ決済ですか？"],["補足",["avec contact＝接触あり","sans contact＝非接触"]],[]],[["Vous voulez le ticket ?","ヴ ヴレ ル ティケ？","レシートはいりますか？"],["補足",["ticket＝レシート・伝票など"]],[]]]],["観光・街",[[["Vous avez besoin d’aide ?","ヴ ザヴェ ブゾワン デッド？","助けが必要ですか？"],null,[["Merci, ça va.","メルスィ、サ ヴァ","ありがとう、大丈夫です。"]]],[["Vous cherchez la gare ?","ヴ シェルシェ ラ ガール？","駅を探していますか？"],["補足",["chercher＝探す","la gare＝駅"]],[]],[["Vous êtes perdue ?","ヴ ゼット ペルデュ？","迷いましたか？"],["補足",["女性に対しては perdue、男性なら perdu"]],[]]]],["ホテル",[[["Vous avez le code ?","ヴ ザヴェ ル コード？","コードは持っていますか？"],null,[]],[["Tout va bien ?","トゥ ヴァ ビヤン？","問題ありませんか？／大丈夫ですか？"],null,[["Oui, tout va bien, merci.","ウィ、トゥ ヴァ ビヤン、メルスィ","はい、大丈夫です。ありがとう。"]]]]],["聞き取れない時",[[["Pardon ?","パルドン？","えっ？／すみません、もう一度お願いします。"],null,[]],[["Vous pouvez répéter, s’il vous plaît ?","ヴ プヴェ レペテ、スィル ヴ プレ？","もう一度言っていただけますか？"],null,[]],[["Plus lentement, s’il vous plaît.","プリュ ラントゥマン、スィル ヴ プレ","もう少しゆっくりお願いします。"],null,[]]],"phrase"]];
 /* ===== ロジック ===== */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),sh=a=>[...a].sort(()=>Math.random()-.5);
-let S={speed:'slow',stat:{},lv:{},hist:[],last:''};
+let S={speed:'slow',stat:{},lv:{},played:{},hist:[],last:''};
 const PL=Object.entries(P).flatMap(([c,a])=>a.map(x=>[...x,c]));
 const ALL={};
 PL.forEach(x=>ALL[x[0]]=x);Object.values(W).flat().forEach(x=>ALL[x[0]]=x);WH.forEach(x=>ALL[x[0]]=x);NT.forEach(x=>ALL[x[0]]=x);
@@ -271,19 +283,20 @@ DL.forEach(d=>d.s.forEach(s=>reg('d:'+d.n+':'+s.q[0],s.q)));
 /* ---- 学習記録の保存(localStorage) ----
  保存するのは「Levelごとの正解数・不正解数」と「項目ごとの正解数・不正解数(=苦手判定の元)」だけ。
  形式: {version, levels:{"1":[正解,不正解],...}, stats:{項目ID:[正解,不正解]}} / 将来の変更は upgrade() で version ごとに変換する */
-const DATA_KEY='fr-learning-data',OLD_KEY='fr1',DATA_VERSION=1;
+const DATA_KEY='fr-learning-data',OLD_KEY='fr1',DATA_VERSION=2;
 let warned=false,memOnly=false;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const pair=v=>Array.isArray(v)&&v.length==2&&v.every(n=>Number.isInteger(n)&&n>=0);
 function warnOnce(){if(warned)return;warned=true;const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent='この端末・ブラウザでは学習記録を保存できません。アプリを閉じると記録は消えます。';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
-const blank=()=>({version:DATA_VERSION,levels:{},stats:{}});
+const blank=()=>({version:DATA_VERSION,levels:{},stats:{},played:{}});
 function clean(o){const d=blank();
 if(o&&o.levels&&typeof o.levels=='object')Object.entries(o.levels).forEach(([k,v])=>{if(/^[1-4]$/.test(k)&&pair(v))d.levels[k]=[v[0],v[1]]});
-if(o&&o.stats&&typeof o.stats=='object')Object.entries(o.stats).forEach(([k,v])=>{if(pair(v))d.stats[k]=[v[0],v[1]]});return d}
+if(o&&o.stats&&typeof o.stats=='object')Object.entries(o.stats).forEach(([k,v])=>{if(pair(v))d.stats[k]=[v[0],v[1]]});
+if(o&&o.played&&typeof o.played=='object')Object.keys(o.played).forEach(k=>{if(o.played[k])d.played[k]=1});return d}
 function upgrade(o){return o}
-function readData(){const raw=store.get(DATA_KEY);if(memOnly||raw==null)return {version:DATA_VERSION,levels:S.lv,stats:S.stat};
+function readData(){const raw=store.get(DATA_KEY);if(memOnly||raw==null)return {version:DATA_VERSION,levels:S.lv,stats:S.stat,played:S.played};
 try{const o=JSON.parse(raw);if(!o||typeof o!='object'||o.version>DATA_VERSION)throw 0;return clean(upgrade(o))}catch(e){store.set(DATA_KEY+'-corrupt',raw);return blank()}}
-function writeData(d){S.stat=d.stats;S.lv=d.levels;if(memOnly||!store.set(DATA_KEY,JSON.stringify(d))){memOnly=true;warnOnce()}}
+function writeData(d){S.stat=d.stats;S.lv=d.levels;S.played=d.played;if(memOnly||!store.set(DATA_KEY,JSON.stringify(d))){memOnly=true;warnOnce()}}
 /* 旧データ(fr1)から 正解数・不正解数・苦手 を一度だけ移行。綴りが複数項目に当てはまるもの・今は存在しない項目は混ざるので移行しない */
 function migrateOld(){const raw=store.get(OLD_KEY);if(raw==null)return null;let o;try{o=JSON.parse(raw)}catch(e){return null}
 const d=blank();
@@ -291,17 +304,28 @@ if(o&&o.lv&&typeof o.lv=='object')Object.entries(o.lv).forEach(([k,v])=>{if(/^[1
 if(o&&o.stat&&typeof o.stat=='object')Object.entries(o.stat).forEach(([fr,v])=>{const ids=BYFR[fr];if(ids&&ids.length==1&&pair(v))d.stats[ids[0]]=[v[0],v[1]]});return d}
 function loadData(){const raw=store.get(DATA_KEY);let d,old=null;
 if(raw!=null)d=readData();else{old=migrateOld();d=old||blank()}
-S.stat=d.stats;S.lv=d.levels;
+S.stat=d.stats;S.lv=d.levels;S.played=d.played;
 if(raw==null){if(store.set(DATA_KEY,JSON.stringify(d))){if(old)store.del(OLD_KEY)}else{memOnly=true;warnOnce()}}}
 loadData();
+/* ---- 学習進捗: 単語(Word→単語)とフレーズ(Phrase)のうち、音声を1回以上再生した項目の割合 ---- */
+const LEARN=new Set(Object.keys(ITEM).filter(k=>k.startsWith('w:')||k.startsWith('p:')));
+function progressStats(){let n=0;for(const k in S.played)if(LEARN.has(k))n++;const tot=LEARN.size;return {n,tot,pct:tot?Math.round(n/tot*100):0}}
+function quizAcc(){let c=0,t=0;for(const k in S.lv){const v=S.lv[k];c+=v[0];t+=v[0]+v[1]}return t?Math.round(c/t*100):0}
+function progressHTML(){const {n,tot,pct}=progressStats(),R=105,C=2*Math.PI*R,th=2*Math.PI*pct/100;
+const arc=pct?`<circle cx="117" cy="117" r="${R}" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}"/>`:'';
+const dot=pct?`<circle cx="${(117+R*Math.sin(th)).toFixed(1)}" cy="${(117-R*Math.cos(th)).toFixed(1)}" r="5" fill="#4D51BD"/>`:'';
+return `<div class="prog"><div class="pr-ring" role="img" aria-label="学習進捗 ${pct}%、再生済み ${n} / ${tot}"><svg viewBox="0 0 234 234" aria-hidden="true"><g transform="rotate(-90 117 117)"><circle cx="117" cy="117" r="${R}" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="24"/>${arc}</g>${dot}</svg><div class="pr-num">${pct}<i>%</i></div><div class="pr-s pr-s1">${n} / ${tot}</div><div class="pr-s pr-s2">phrases &amp; words</div></div><div class="pr-stats"><div><span>学習したフレーズ</span><b>${n}</b></div><div><span>クイズの正解率</span><b>${quizAcc()}%</b></div></div></div>`}
+function updateProgress(){const e=document.querySelector('.prog');if(e)e.outerHTML=progressHTML()}
+function markPlayed(id){if(!id||!LEARN.has(id)||S.played[id])return;const d=readData();if(!d.played[id]){d.played[id]=1;writeData(d)}else S.played=d.played;updateProgress()}
+const learnId=x=>x.type=='Phrase'?'p:'+x.cat+':'+x.fr:(x.type=='Word'&&W[x.cat])?'w:'+x.cat+':'+x.fr:'';
 /* ---- 音声(fr-FR / ゆっくり・普通) ---- */
 const HAS=('speechSynthesis' in window);let voice;
 function pv(){const v=speechSynthesis.getVoices().filter(x=>x.lang.replace('_','-').toLowerCase().startsWith('fr'));voice=v.find(x=>/fr-FR/i.test(x.lang.replace('_','-'))&&/Google|Thomas|Amelie|Audrey|Marie|Premium|Enhanced/i.test(x.name))||v.find(x=>/fr-FR/i.test(x.lang.replace('_','-')))||v[0]}
 if(HAS){pv();speechSynthesis.onvoiceschanged=pv}
-function say(t,el,cb){if(!HAS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=S.speed=='slow'?.55:.95;
+function say(t,el,cb,id){if(!HAS)return;markPlayed(id);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=S.speed=='slow'?.55:.95;
 document.querySelectorAll('.on').forEach(e=>e.classList.contains('pl')&&e.classList.remove('on'));if(el)el.classList.add('on');
 u.onend=()=>{el&&el.classList.remove('on');cb&&cb()};u.onerror=()=>el&&el.classList.remove('on');speechSynthesis.speak(u)}
-function rec(k,ok,lv){if(!k)return;const d=readData();const s=d.stats[k]||[0,0];s[ok?0:1]++;d.stats[k]=s;if(lv){const l=d.levels[lv]||[0,0];l[ok?0:1]++;d.levels[lv]=l}S.last=new Date().toLocaleString('ja-JP');writeData(d)}
+function rec(k,ok,lv){if(!k)return;const d=readData();const s=d.stats[k]||[0,0];s[ok?0:1]++;d.stats[k]=s;if(lv){const l=d.levels[lv]||[0,0];l[ok?0:1]++;d.levels[lv]=l}S.last=new Date().toLocaleString('ja-JP');writeData(d);updateProgress()}
 const weak=()=>Object.entries(S.stat).filter(([k,v])=>v[1]>v[0]&&ITEM[k]).map(([k])=>k);
 /* ---- 検索インデックス ---- */
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'");
@@ -318,24 +342,24 @@ HR.forEach(c=>c[1].forEach(x=>{const ex=x[1]?x[1][1].join(' '):'';add(x[0][0],x[
 /* ---- 画面部品 ---- */
 let V={tab:'home',sub:'',cat:Object.keys(P)[0],wsub:'単語',wcat:'頻出単語',arg:null,q:null,focus:null};
 const ico=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#4D51BD"/><path d="M9.5 7.5v9l7-4.5z" fill="#fff"/></svg>`;
-const play=(t,s=24)=>`<button class="pl" data-a="say" data-t="${esc(t)}" aria-label="再生">${ico(s)}</button>`;
+const play=(t,s=24,id)=>`<button class="pl" data-a="say" data-t="${esc(t)}"${id?` data-id="${esc(id)}"`:''} aria-label="再生">${ico(s)}</button>`;
 const hdr=(title,back)=>`<div class="hd">${back?'<button class="bk" data-a="back" aria-label="戻る">‹</button>':''}<h1>${title}</h1><button class="pill ${S.speed}" data-a="spd" aria-label="再生速度 ${S.speed=='slow'?'ゆっくり':'普通'}(押すと切り替え)"><i></i><span>${S.speed=='slow'?'Slow':'Normal'}</span></button></div>`;
 const tabs=(l,cur,a)=>`<div class="tabs" role="tablist">${l.map(c=>`<button class="${c==cur?'on':''}" data-a="${a}" data-v="${esc(c)}">${c}</button>`).join('')}</div>`;
 const chips=(l,cur,a)=>`<div class="chips">${l.map(c=>`<button class="${c==cur?'on':''}" data-a="${a}" data-v="${esc(c)}">${c}</button>`).join('')}</div>`;
 const topbar=(h,t)=>`<div class="top">${h}${t||''}</div>`;
-const card=(it,o={})=>`<div class="cd" data-fk="${esc(it[0])}"${o.open?` data-a="open" data-k="${esc(it[0])}"`:''}${o.go!=null?` data-a="goto" data-i="${o.go}"`:''}>${play(it[0])}<div class="tx">${o.meta?`<div class="mt"><b>${o.meta[0]}</b> · ${o.meta[1]}</div>`:''}<div class="fr">${it[0]}</div>${it[1]?`<div class="ka">${it[1]}</div>`:''}<div class="ja">${it[2]}${o.gender&&it[3]=='m'?'<span class="gn">男性名詞</span>':o.gender&&it[3]=='f'?'<span class="gn">女性名詞</span>':''}</div></div></div>`;
+const card=(it,o={})=>`<div class="cd" data-fk="${esc(it[0])}"${o.open?` data-a="open" data-k="${esc(it[0])}"`:''}${o.go!=null?` data-a="goto" data-i="${o.go}"`:''}>${play(it[0],24,o.id)}<div class="tx">${o.meta?`<div class="mt"><b>${o.meta[0]}</b> · ${o.meta[1]}</div>`:''}<div class="fr">${it[0]}</div>${it[1]?`<div class="ka">${it[1]}</div>`:''}<div class="ja">${it[2]}${o.gender&&it[3]=='m'?'<span class="gn">男性名詞</span>':o.gender&&it[3]=='f'?'<span class="gn">女性名詞</span>':''}</div></div></div>`;
 /* ---- Home / 検索 ---- */
-function home(){return `<div class="home"><button class="sbtn" data-a="srch" aria-label="検索"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button><div class="hero"><h1 class="bonjour">Bonjour</h1><p class="home-subtitle">Parlons français ensemble.</p></div><div class="sbw"><div class="sb"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="フランス語・日本語で検索"><button class="x" data-a="clr" aria-label="消す・閉じる">×</button></div></div><div id="res"></div></div>`}
+function home(){return `<div class="home"><button class="sbtn" data-a="srch" aria-label="検索"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button><div class="hero"><h1 class="bonjour">Bonjour</h1><p class="home-subtitle">Parlons français ensemble.</p>${progressHTML()}</div><div class="sbw"><div class="sb"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="フランス語・日本語で検索"><button class="x" data-a="clr" aria-label="消す・閉じる">×</button></div></div><div id="res"></div></div>`}
 function results(v){const ts=norm(v).trim().split(/\s+/).filter(Boolean),q0=norm(v).trim();
 const m=[];IDX.forEach((x,i)=>{if(ts.every(t=>x.t.includes(t))){const f=norm(x.fr);m.push([f.startsWith(q0)?0:f.includes(q0)?1:2,i])}});
 m.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 if(!m.length)return `<div class="emp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#989CAE" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><b>該当するコンテンツがありません</b>別のキーワードでお試しください。</div>`;
-return m.slice(0,40).map(([,i])=>{const x=IDX[i];return card([x.fr,x.ka,x.ja],{go:i,meta:[x.type,x.cat]})}).join('')}
+return m.slice(0,40).map(([,i])=>{const x=IDX[i];return card([x.fr,x.ka,x.ja],{go:i,meta:[x.type,x.cat],id:learnId(x)})}).join('')}
 function doSearch(v){$('#res').innerHTML=v.trim()?results(v):''}
 function openSearch(on){$('.home').classList.toggle('s',on);document.body.classList.toggle('hm',!on);if(on)$('#q').focus();else{$('#q').value='';$('#res').innerHTML=''}}
 /* ---- Phrase ---- */
-function phrase(){if(V.arg){const it=ALL[V.arg];return topbar(hdr('Phrase',1))+`<div class="ls">${card(it)}${it[3]&&it[3].length>1?`<div class="cd" style="display:block"><span class="lb">使う場面</span><div class="ja" style="font-size:14px;line-height:1.6">${it[3]}</div></div>`:''}</div>`}
-return topbar(hdr('Phrase'),tabs(Object.keys(P),V.cat,'cat'))+`<div class="ls">${P[V.cat].map(x=>card(x,{open:1})).join('')}</div>`}
+function phrase(){if(V.arg){const pid='p:'+V.cat+':'+V.arg,it=ITEM[pid]||ALL[V.arg];return topbar(hdr('Phrase',1))+`<div class="ls">${card(it,{id:pid})}${it[3]&&it[3].length>1?`<div class="cd" style="display:block"><span class="lb">使う場面</span><div class="ja" style="font-size:14px;line-height:1.6">${it[3]}</div></div>`:''}</div>`}
+return topbar(hdr('Phrase'),tabs(Object.keys(P),V.cat,'cat'))+`<div class="ls">${P[V.cat].map(x=>card(x,{open:1,id:'p:'+V.cat+':'+x[0]})).join('')}</div>`}
 /* ---- Word ---- */
 const LAB=["Je","Tu","Il / Elle","Nous","Vous","Ils / Elles"];
 function verbs(){return VB.map(v=>`<div class="cd vb vv" data-fk="${esc(v[0])}"><div class="gr">${play(v[0])}<div class="tx"><div class="fr">${v[0]}</div><div class="ka">${v[1]}</div><div class="ja">${v[2]}</div></div></div><div class="dv"></div>${v[3].map((f,i)=>`<div class="rw"><span class="sb">${LAB[i]}</span><span class="fr">${f[0]}</span><span class="kk">${f[1]}</span>${play(f[0])}</div>`).join('')}</div>`).join('')}
@@ -344,23 +368,23 @@ function nums(){const g=(l)=>`<div class="gd">${l.map(n=>`<button data-a="say" d
 return `<div class="sh">0〜20</div>${g(NUM.map((n,i)=>[i,n[0],n[1]]))}<div class="sh">30〜100</div>${g(TENS.map(n=>[n[0],n[1],n[2]]))}<div class="note">21〜69は「vingt et un」「vingt-deux」のように十の位＋一の位。70〜99は「60＋10」「4×20＋…」の数え方になります。</div><div class="sh">旅行で聞く数字</div>${NT.map(x=>card(x)).join('')}`}
 function word(){const s=V.wsub;
 const t=hdr('Word')+tabs(['単語','動詞','疑問詞','数字'],s,'wsub')+(s=='単語'?chips(Object.keys(W),V.wcat,'wcat'):'');
-return topbar('',t.replace('<div class="hd">','<div class="hd">'))+`<div class="ls">${s=='単語'?W[V.wcat].map(x=>card(x,{gender:1})).join(''):s=='動詞'?verbs():s=='疑問詞'?whs():nums()}</div>`}
+return topbar('',t.replace('<div class="hd">','<div class="hd">'))+`<div class="ls">${s=='単語'?W[V.wcat].map(x=>card(x,{gender:1,id:'w:'+V.wcat+':'+x[0]})).join(''):s=='動詞'?verbs():s=='疑問詞'?whs():nums()}</div>`}
 /* ---- Conversation ---- */
 function conv(){const c=HR.find(c=>c[0]==V.cat)||HR[0];
 const sec=(tag,o,note)=>`<div class="gs"><span class="tg ${tag=='Question'?'q':'a'}">${tag}</span><div class="gr">${play(o[0])}<div class="tx"><div class="fr">${o[0]}</div><div class="ka">${o[1]}</div><div class="ja">${o[2]}</div></div></div>${note?`<div class="nt"><b>${note[0]}</b>${note[1].map(t=>`<div>${t}</div>`).join('')}</div>`:''}</div>`;
 return topbar(hdr('Conversation'),tabs(HR.map(c=>c[0]),c[0],'cat'))+`<div class="ls">${c[2]=='phrase'?c[1].map(x=>card(x[0])).join(''):c[1].map(x=>`<div class="cd gp" data-fk="${esc(x[0][0])}">${sec('Question',x[0],x[1])}${x[2].map(a=>sec('Answer',a)).join('')}</div>`).join('')}</div>`}
 /* ---- Quiz ---- */
 function quiz(){const q=V.q;
-if(V.sub=='weak'){const k=weak();return topbar(hdr('苦手を復習',1))+`<div class="ls">${k.length?k.map(x=>card(ITEM[x])).join(''):'<div class="emp"><b>苦手な項目はありません</b>クイズに挑戦してみましょう。</div>'}</div>`}
+if(V.sub=='weak'){const k=weak();return topbar(hdr('苦手を復習',1))+`<div class="ls">${k.length?k.map(x=>card(ITEM[x],{id:x})).join(''):'<div class="emp"><b>苦手な項目はありません</b>クイズに挑戦してみましょう。</div>'}</div>`}
 if(!q){const ts=['単語','フレーズ','短い会話','旅行シーン'],w=weak().length;
 return topbar(hdr('Quiz'))+`<div class="ls">${ts.map((t,i)=>{const l=S.lv[i+1];return `<button class="cd lvc" data-a="startq" data-v="${i+1}"><div class="tx"><div class="lt">Level ${i+1}</div><div class="ja">${t}</div></div>${l?`<span class="rt">正解率 ${Math.round(l[0]/(l[0]+l[1])*100)}%</span>`:''}<span class="cv">›</span></button>`}).join('')}<button class="cd lvc" data-a="weakq"><div class="tx"><div class="lt">苦手を復習</div><div class="ja">${w}件</div></div><span class="cv">›</span></button></div>`}
 if(q.i>=q.l.length)return topbar(hdr('Level '+q.lv,1))+`<div class="ls"><div class="cd qz"><div class="lt">結果</div><div class="fr" style="font-size:32px">${q.sc} / ${q.l.length}</div></div><button class="bt" data-a="startq" data-v="${q.lv}">もう一度</button><button class="bt s" data-a="weakq">苦手を復習</button><button class="bt s" data-a="qend">Quizに戻る</button></div>`;
 const c=q.l[q.i],it=c.it;
-return topbar(hdr('Level '+q.lv,1).replace('class="hd"','class="hd qh"'))+`<div class="ls qs"><div class="qn">${q.i+1} / ${q.l.length}</div><div class="qa0"><button class="pl qp" data-a="say" data-t="${esc(it[0])}" aria-label="再生">${ico(60)}</button><div class="qq">この意味は？</div></div>
+return topbar(hdr('Level '+q.lv,1).replace('class="hd"','class="hd qh"'))+`<div class="ls qs"><div class="qn">${q.i+1} / ${q.l.length}</div><div class="qa0"><button class="pl qp" data-a="say" data-t="${esc(it[0])}" data-id="${esc(IDOF.get(it)||'')}" aria-label="再生">${ico(60)}</button><div class="qq">この意味は？</div></div>
 ${c.ch.map((t,j)=>{let k='';if(q.p!=null){if(t==it[2])k='ok';else if(q.p==j)k='ng'}return `<button class="ch ${k}" data-a="qa" data-j="${j}">${t}</button>`}).join('')}
-${q.p!=null?`<div><span class="rs ${c.ch[q.p]==it[2]?'ok':'ng'}">${c.ch[q.p]==it[2]?'正解':'不正解'}</span></div>${card(it)}<button class="bt" data-a="qnext">次へ</button>`:''}</div>`}
+${q.p!=null?`<div><span class="rs ${c.ch[q.p]==it[2]?'ok':'ng'}">${c.ch[q.p]==it[2]?'正解':'不正解'}</span></div>${card(it,{id:IDOF.get(it)})}<button class="bt" data-a="qnext">次へ</button>`:''}</div>`}
 function startQ(lv){const pool=lv==1?Object.values(W).flat():lv==2?PL.filter(x=>['挨拶・返事','気持ち・感想','自己紹介'].includes(x[4])):lv==3?DL.flatMap(d=>d.s.map(s=>s.q)):PL.filter(x=>['レストラン・お店','交通','困ったとき'].includes(x[4]));
-V.q={lv,i:0,sc:0,p:null,l:sh(pool).slice(0,10).map(it=>({it,ch:sh([it[2],...sh(pool.filter(x=>x[2]!=it[2])).slice(0,3).map(x=>x[2])])}))};render();scrollTo(0,0);say(V.q.l[0].it[0],document.querySelector('.qp'))}
+V.q={lv,i:0,sc:0,p:null,l:sh(pool).slice(0,10).map(it=>({it,ch:sh([it[2],...sh(pool.filter(x=>x[2]!=it[2])).slice(0,3).map(x=>x[2])])}))};render();scrollTo(0,0);say(V.q.l[0].it[0],document.querySelector('.qp'),null,IDOF.get(V.q.l[0].it))}
 /* ---- 描画・操作 ---- */
 /* 横スクロールのタブ(.tabs / .chips)共通処理: 再描画してもスクロール位置を保ち、選択中が画面外のときだけ最小限動かす */
 let lastKey='';
@@ -384,7 +408,7 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dat
 function go(){render();scrollTo(0,0);if(V.focus){const e=[...document.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk==V.focus);V.focus=null;if(e){e.scrollIntoView({block:'center'});e.classList.add('fl')}}}
 document.addEventListener('input',e=>{if(e.target.id=='q')doSearch(e.target.value)});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,k=el.dataset.k;
-if(a=='say'){say(el.dataset.t,el);const t=el.dataset.t;if(ALL[t]){S.hist=[t,...S.hist.filter(x=>x!=t)].slice(0,12);S.last=new Date().toLocaleString('ja-JP')}}
+if(a=='say'){say(el.dataset.t,el,null,el.dataset.id);const t=el.dataset.t;if(ALL[t]){S.hist=[t,...S.hist.filter(x=>x!=t)].slice(0,12);S.last=new Date().toLocaleString('ja-JP')}}
 else if(a=='spd'){S.speed=S.speed=='slow'?'normal':'slow';render()}
 else if(a=='tab'){V={tab:v,sub:'',cat:v=='conv'?'定番':Object.keys(P)[0],wsub:'単語',wcat:'頻出単語',arg:null,q:null,focus:null};go()}
 else if(a=='cat'){V.cat=v;V.arg=null;go()}
@@ -398,7 +422,7 @@ else if(a=='clr'){const i=$('#q');if(i.value){i.value='';doSearch('');i.focus()}
 else if(a=='startq')startQ(+v);
 else if(a=='weakq'){V.q=null;V.sub='weak';go()}
 else if(a=='qa'){const q=V.q;if(q.p!=null)return;const c=q.l[q.i];q.p=+el.dataset.j;const ok=c.ch[q.p]==c.it[2];if(ok)q.sc++;rec(IDOF.get(c.it),ok,q.lv);render()}
-else if(a=='qnext'){V.q.i++;V.q.p=null;render();scrollTo(0,0);const c=V.q.l[V.q.i];if(c)say(c.it[0],document.querySelector('.qp'))}
+else if(a=='qnext'){V.q.i++;V.q.p=null;render();scrollTo(0,0);const c=V.q.l[V.q.i];if(c)say(c.it[0],document.querySelector('.qp'),null,IDOF.get(c.it))}
 else if(a=='qend'){V.q=null;go()}});
 render();
 </script></body></html>
